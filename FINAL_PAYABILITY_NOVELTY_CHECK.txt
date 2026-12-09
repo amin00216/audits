@@ -1,0 +1,1128 @@
+ZAMA FINAL VALIDATION - 2026-12-09T09:47:47.9979772+01:00
+
+=== 1. SOURCE IDENTITY ===
+HEAD: 2ad083c3513e79ca4cb2ba70987775ca6d8d1404
+EXPECTED: 2ad083c3513e79ca4cb2ba70987775ca6d8d1404
+COMMIT MATCH: True
+
+=== 2. RELEVANT SOURCE FILES ===
+KMSGeneration: C:\Users\sdr\audit\zama-epoch-poc\zama-protocol-exact\contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol
+ProtocolConfig: C:\Users\sdr\audit\zama-epoch-poc\zama-protocol-exact\contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol
+
+=== 3. KEYGEN RESPONSE AND ACTIVATION ===
+
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:139:        // ----------------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:140:        /// @notice The number of keygen, used to generate the keyIds.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:141:        uint256 keyCounter;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:142:        /// @notice Bidirectional mapping between preprocessing request IDs and key IDs
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:143:        mapping(uint256 id => uint256 pairedId) keygenIdPairs;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:144:        /// @notice The digests of the generated keys
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:145:        mapping(uint256 keyId => KeyDigest[] keyDigests) keyDigests;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:146:        /// @notice The ID of the currently active key
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:147:        uint256 activeKeyId;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:148:        // ----------------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:149:        // Crsgen state variables:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:150:        // ----------------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:151:        /// @notice The number of crsgen, used to generate the crsIds.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:152:        uint256 crsCounter;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:153:        /// @notice The max bit length used for the CRS generation
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:154:        mapping(uint256 crsId => uint256 maxBitLength) crsMaxBitLength;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:155:        /// @notice The digests of the generated CRS
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:156:        mapping(uint256 crsId => bytes crsDigest) crsDigests;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:157:        /// @notice The ID of the currently active CRS
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:158:        uint256 activeCrsId;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:159:        // ----------------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:160:        // Parameters variables:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:161:        // ----------------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:162:        /// @notice The parameters type used for the request
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:163:        mapping(uint256 requestId => ParamsType paramsType) requestParamsType;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:164:        /// @notice Request extra data: v1 for migrated/imported state, v2 for new requests.
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:165:        mapping(uint256 requestId => bytes extraData) requestExtraData;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:166:        /// @notice Key IDs that reached consensus.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:167:        uint256[] completedKeyIds;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:168:        /// @notice CRS IDs that reached consensus.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:169:        uint256[] completedCrsIds;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:170:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:171:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:172:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:173:     * @dev Storage location has been computed using the following command:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:174:     * keccak256(abi.encode(uint256(keccak256("fhevm.storage.KMSGeneration")) - 1))
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:175:     * & ~bytes32(uint256(0xff))
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:176:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:177:    bytes32 private constant KMS_GENERATION_STORAGE_LOCATION =
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:178:        0x26fdaf8a2cb20d20b55e36218986905e534ee7a970dd2fa827946e4b7496db00;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:179:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:180:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:181:     * @notice Loads a request's pinned context and authorizes the response sender against it.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:182:     * @dev Uses the request-time context, not the latest active context, so rotations do not invalidate
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:183:     * in-flight responses from the original KMS committee.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:184:     */
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:185:    function _loadExtraDataAndAuthorizeResponse(
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:186:        uint256 requestId
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:187:    ) internal view virtual returns (bytes memory extraData, uint256 contextId) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:188:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:189:        extraData = $.requestExtraData[requestId];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:190:        contextId = _extractContextIdFromExtraData(extraData);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:191:        if (!PROTOCOL_CONFIG.isKmsTxSenderForContext(contextId, msg.sender)) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:192:            revert NotKmsTxSender(msg.sender);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:193:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:194:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:195:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:196:    /// @custom:oz-upgrades-unsafe-allow constructor
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:197:    constructor() {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:198:        _disableInitializers();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:199:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:200:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:201:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:202:     * @notice Initializes the contract.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:203:     * @dev This function needs to be public in order to be called by the UUPS proxy.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:204:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:205:    /// @custom:oz-upgrades-validate-as-initializer
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:206:    function initializeFromEmptyProxy() public virtual onlyFromEmptyProxy reinitializer(REINITIALIZER_VERSION) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:207:        __EIP712_init(CONTRACT_NAME, "1");
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:208:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:209:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:210:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:211:        // Initialize the counters in order to generate globally unique requestIds per request type
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:212:        $.prepKeygenCounter = PREP_KEYGEN_COUNTER_BASE;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:213:        $.keyCounter = KEY_COUNTER_BASE;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:272:        $.keygenIdPairs[keyId] = prepKeygenId;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:273:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:274:        // Store the FHE params type, used for both the preprocessing and the key generation
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:275:        // This value can later be read through the `getKeyParamsType` function, once the key
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:276:        // has been generated
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:277:        $.requestParamsType[prepKeygenId] = paramsType;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:278:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:279:        (uint256 contextId, uint256 epochId) = PROTOCOL_CONFIG.getCurrentKmsContextAndEpoch();
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:280:        bytes memory extraData = _encodeRequestExtraDataV2(contextId, epochId);
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:281:        $.requestExtraData[prepKeygenId] = extraData;
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:282:        $.requestExtraData[keyId] = extraData;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:283:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:284:        emit PrepKeygenRequest(prepKeygenId, paramsType, extraData);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:285:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:286:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:287:    /**
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:288:     * @notice See {IKMSGeneration-prepKeygenResponse}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:289:     */
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:290:    function prepKeygenResponse(uint256 prepKeygenId, bytes calldata signature) external virtual {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:291:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:292:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:293:        // Make sure the prepKeygenId corresponds to a generated preprocessing keygen request.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:294:        if (prepKeygenId > $.prepKeygenCounter || prepKeygenId <= PREP_KEYGEN_COUNTER_BASE) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:295:            revert PrepKeygenNotRequested(prepKeygenId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:296:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:297:
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:298:        (bytes memory extraData, uint256 contextId) = _loadExtraDataAndAuthorizeResponse(prepKeygenId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:299:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:300:        // Compute the digest of the PrepKeygenVerification struct.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:301:        bytes32 digest = _hashPrepKeygenVerification(prepKeygenId, extraData);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:302:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:303:        // Recover the signer address from the signature and check that it is a KMS node.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:304:        address kmsSigner = _validateEIP712Signature(contextId, digest, signature);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:305:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:306:        // Check that the signer has not already signed for this preprocessing keygen response
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:307:        if ($.kmsHasSignedForResponse[prepKeygenId][kmsSigner]) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:308:            revert KmsAlreadySignedForPrepKeygen(prepKeygenId, kmsSigner);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:309:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:310:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:311:        $.kmsHasSignedForResponse[prepKeygenId][kmsSigner] = true;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:312:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:313:        // Store the KMS transaction sender address for the preprocessing keygen response
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:314:        // It is important to consider the same mapping fields used for the consensus
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:315:        // A "late" valid KMS transaction sender address will still be added in the list
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:316:        address[] storage consensusTxSenders = $.consensusTxSenderAddresses[prepKeygenId][digest];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:317:        consensusTxSenders.push(msg.sender);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:318:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:319:        // Emit the event at each call for monitoring purposes.
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:320:        emit PrepKeygenResponse(prepKeygenId, signature, msg.sender);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:321:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:322:        // Send the event if and only if the consensus is reached in the current response call.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:323:        // This means a "late" response will not be reverted, just ignored and no event will be emitted
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:324:        if (!$.isRequestDone[prepKeygenId] && _isKmsConsensusReachedForContext(contextId, consensusTxSenders.length)) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:325:            $.isRequestDone[prepKeygenId] = true;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:326:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:327:            // Store the digest on which consensus was reached for the preprocessing keygen request
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:328:            $.consensusDigest[prepKeygenId] = digest;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:329:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:330:            // Get the keyId associated to the prepKeygenId
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:331:            uint256 keyId = $.keygenIdPairs[prepKeygenId];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:332:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:333:            emit KeygenRequest(prepKeygenId, keyId, extraData);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:334:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:335:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:336:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:337:    /**
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:338:     * @notice See {IKMSGeneration-keygenResponse}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:339:     */
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:340:    function keygenResponse(uint256 keyId, KeyDigest[] calldata keyDigests, bytes calldata signature) external virtual {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:341:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:342:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:343:        // Make sure the keyId corresponds to a generated keygen request.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:344:        if (keyId > $.keyCounter || keyId <= KEY_COUNTER_BASE) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:345:            revert KeygenNotRequested(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:346:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:347:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:348:        // Make sure the keygen response contains at least one key digest as keygen flow will always
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:349:        // generate at least one key
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:350:        if (keyDigests.length == 0) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:351:            revert EmptyKeyDigests(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:352:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:353:
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:354:        (bytes memory extraData, uint256 contextId) = _loadExtraDataAndAuthorizeResponse(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:355:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:356:        uint256 prepKeygenId = $.keygenIdPairs[keyId];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:357:        if (!$.isRequestDone[prepKeygenId]) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:358:            revert KeyManagementRequestPending();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:359:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:360:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:361:        // Compute the digest of the KeygenVerification struct.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:362:        bytes32 digest = _hashKeygenVerification(prepKeygenId, keyId, keyDigests, extraData);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:363:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:364:        // Recover the signer address from the signature and check that it is a KMS node.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:365:        address kmsSigner = _validateEIP712Signature(contextId, digest, signature);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:366:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:367:        // Check that the signer has not already signed for this key generation response
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:368:        if ($.kmsHasSignedForResponse[keyId][kmsSigner]) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:369:            revert KmsAlreadySignedForKeygen(keyId, kmsSigner);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:370:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:371:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:372:        $.kmsHasSignedForResponse[keyId][kmsSigner] = true;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:373:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:374:        // Store the KMS transaction sender address for the keygen response
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:375:        // A "late" valid KMS transaction sender address or storage URL will still be added in the list
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:376:        address[] storage consensusTxSenders = $.consensusTxSenderAddresses[keyId][digest];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:377:        consensusTxSenders.push(msg.sender);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:378:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:379:        // Emit the event at each call for monitoring purposes.
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:380:        emit KeygenResponse(keyId, keyDigests, signature, msg.sender);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:381:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:382:        // Send the event if and only if the consensus is reached in the current response call.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:383:        // This means a "late" response will not be reverted, just ignored and no event will be emitted
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:384:        if (!$.isRequestDone[keyId] && _isKmsConsensusReachedForContext(contextId, consensusTxSenders.length)) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:385:            $.isRequestDone[keyId] = true;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:386:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:387:            // Store the digests of the generated keys in order to retrieve them later
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:388:            // Copy each calldata struct to storage, as copying calldata array of structs to storage
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:389:            // is not yet supported
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:390:            // We do not need to clean `$.keyDigests[keyId]` first as this should only happen once
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:391:            // per keyId
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:392:            for (uint256 i = 0; i < keyDigests.length; i++) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:393:                $.keyDigests[keyId].push(keyDigests[i]);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:394:            }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:395:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:396:            // Store the digest on which consensus was reached for the keygen request
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:397:            $.consensusDigest[keyId] = digest;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:398:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:399:            // Set the active keyId
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:400:            $.activeKeyId = keyId;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:401:            $.completedKeyIds.push(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:402:            string[] memory consensusUrls = _buildConsensusStorageUrls(contextId, consensusTxSenders);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:403:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:404:            emit ActivateKey(keyId, consensusUrls, keyDigests);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:405:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:406:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:407:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:408:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:409:     * @notice See {IKMSGeneration-crsgenRequest}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:410:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:411:    function crsgenRequest(uint256 maxBitLength, ParamsType paramsType) external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:412:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:413:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:414:        // Check that the previous CRS generation request has reached consensus
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:415:        // Exception for the first CRS generation request, which has no previous CRS (counter is CRS_COUNTER_BASE)
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:416:        uint256 previousCrsId = $.crsCounter;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:417:        if (previousCrsId != CRS_COUNTER_BASE && !$.isRequestDone[previousCrsId]) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:418:            revert CrsgenOngoing(previousCrsId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:419:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:420:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:421:        // Generate a globally unique crsId for the CRS generation
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:422:        // The counter is initialized at deployment such that crsId's first byte uniquely
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:423:        // represents a crsgen request, with format: [0000 0101 | counter_1..31]
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:424:        $.crsCounter++;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:428:        $.crsMaxBitLength[crsId] = maxBitLength;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:429:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:430:        // Store the CRS params type
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:431:        // This value can later be read through the `getCrsParamsType` function, once the CRS has
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:432:        // been generated
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:433:        $.requestParamsType[crsId] = paramsType;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:434:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:435:        (uint256 contextId, uint256 epochId) = PROTOCOL_CONFIG.getCurrentKmsContextAndEpoch();
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:436:        bytes memory extraData = _encodeRequestExtraDataV2(contextId, epochId);
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:437:        $.requestExtraData[crsId] = extraData;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:438:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:439:        emit CrsgenRequest(crsId, maxBitLength, paramsType, extraData);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:440:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:441:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:442:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:443:     * @notice See {IKMSGeneration-crsgenResponse}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:444:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:445:    function crsgenResponse(uint256 crsId, bytes calldata crsDigest, bytes calldata signature) external virtual {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:446:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:447:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:448:        // Make sure the crsId corresponds to a generated CRS generation request.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:449:        if (crsId > $.crsCounter || crsId <= CRS_COUNTER_BASE) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:450:            revert CrsgenNotRequested(crsId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:451:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:452:
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:453:        (bytes memory extraData, uint256 contextId) = _loadExtraDataAndAuthorizeResponse(crsId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:454:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:455:        // Compute the digest of the CrsgenVerification struct.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:456:        bytes32 digest = _hashCrsgenVerification(crsId, $.crsMaxBitLength[crsId], crsDigest, extraData);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:457:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:458:        // Recover the signer address from the signature and check that it is a KMS node.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:459:        address kmsSigner = _validateEIP712Signature(contextId, digest, signature);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:460:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:461:        // Check that the signer has not already signed for this CRS generation response
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:462:        if ($.kmsHasSignedForResponse[crsId][kmsSigner]) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:463:            revert KmsAlreadySignedForCrsgen(crsId, kmsSigner);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:464:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:465:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:466:        $.kmsHasSignedForResponse[crsId][kmsSigner] = true;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:467:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:468:        // Store the KMS transaction sender address for the crsgen response
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:469:        // A "late" valid KMS transaction sender address or storage URL will still be added in the list
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:470:        address[] storage consensusTxSenders = $.consensusTxSenderAddresses[crsId][digest];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:471:        consensusTxSenders.push(msg.sender);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:472:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:473:        // Emit the event at each call for monitoring purposes.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:474:        emit CrsgenResponse(crsId, crsDigest, signature, msg.sender);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:475:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:476:        // Send the event if and only if the consensus is reached in the current response call.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:477:        // This means a "late" response will not be reverted, just ignored and no event will be emitted
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:568:        if ($.consensusDigest[crsId] == bytes32(0)) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:569:            revert CrsAborted(crsId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:570:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:571:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:572:        return $.requestParamsType[crsId];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:573:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:574:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:575:    /**
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:576:     * @notice See {IKMSGeneration-getActiveKeyId}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:577:     */
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:578:    function getActiveKeyId() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:579:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:580:        return $.activeKeyId;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:581:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:582:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:583:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:584:     * @notice See {IKMSGeneration-getActiveCrsId}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:585:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:586:    function getActiveCrsId() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:587:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:588:        return $.activeCrsId;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:589:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:590:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:591:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:592:     * @notice See {IKMSGeneration-getKeyCounter}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:593:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:594:    function getKeyCounter() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:595:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:596:        return $.keyCounter;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:597:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:598:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:599:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:600:     * @notice See {IKMSGeneration-getCrsCounter}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:601:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:602:    function getCrsCounter() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:603:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:604:        return $.crsCounter;
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:653:            revert KeyNotGenerated(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:654:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:655:        bytes32 digest = $.consensusDigest[keyId];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:656:        if (digest == bytes32(0)) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:657:            revert KeyAborted(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:658:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:659:        address[] memory consensusTxSenders = $.consensusTxSenderAddresses[keyId][digest];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:660:
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:661:        uint256 contextId = _extractContextIdFromExtraData($.requestExtraData[keyId]);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:662:        string[] memory consensusUrls = _buildConsensusStorageUrls(contextId, consensusTxSenders);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:663:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:664:        return (consensusUrls, $.keyDigests[keyId]);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:665:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:666:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:667:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:668:     * @notice See {IKMSGeneration-getKeyInfo}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:669:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:670:    function getKeyInfo(uint256 keyId) external view virtual returns (KeyInfo memory) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:671:        KMSGenerationStorage storage $ = _getKMSGenerationStorage();
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:672:        if (!$.isRequestDone[keyId]) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:673:            revert KeyNotGenerated(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:674:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:675:        if ($.consensusDigest[keyId] == bytes32(0)) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:676:            revert KeyAborted(keyId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:677:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:678:        uint256 prepKeygenId = $.keygenIdPairs[keyId];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:679:        return
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:680:            KeyInfo({
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:681:                prepKeygenId: prepKeygenId,
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:682:                keyId: keyId,
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:683:                paramsType: $.requestParamsType[prepKeygenId],
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:684:                keyDigests: $.keyDigests[keyId]
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:685:            });
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:694:            revert CrsNotGenerated(crsId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:695:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:696:        bytes32 digest = $.consensusDigest[crsId];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:697:        if (digest == bytes32(0)) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:698:            revert CrsAborted(crsId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:699:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:700:        address[] memory consensusTxSenders = $.consensusTxSenderAddresses[crsId][digest];
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:701:
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:702:        uint256 contextId = _extractContextIdFromExtraData($.requestExtraData[crsId]);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:703:        string[] memory consensusUrls = _buildConsensusStorageUrls(contextId, consensusTxSenders);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:704:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:705:        return (consensusUrls, $.crsDigests[crsId]);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:706:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:707:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:708:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:709:     * @notice See {IKMSGeneration-getVersion}.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:710:     */
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:711:    function getVersion() external pure virtual returns (string memory) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:712:        return
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:713:            string(
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:714:                abi.encodePacked(
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:715:                    CONTRACT_NAME,
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:716:                    " v",
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:717:                    Strings.toString(MAJOR_VERSION),
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:718:                    ".",
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:719:                    Strings.toString(MINOR_VERSION),
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:720:                    ".",
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:721:                    Strings.toString(PATCH_VERSION)
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:722:                )
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:723:            );
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:724:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:725:
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:726:    /**
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:923:        // v1 extraData layout: [version(1)] [contextId(32)]
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:924:        // v2 extraData layout: [version(1)] [contextId(32)] [epochId(32)]
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:925:        // mload at offset 33 reads 32 bytes starting after the 1-byte version prefix.
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:926:        assembly {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:927:            contextId := mload(add(extraData, 33))
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:928:        }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:929:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:930:
+> contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:931:    function _encodeRequestExtraDataV2(
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:932:        uint256 contextId,
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:933:        uint256 epochId
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:934:    ) internal pure virtual returns (bytes memory) {
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:935:        return abi.encodePacked(EXTRA_DATA_V2, contextId, epochId);
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:936:    }
+  contracts\mainnet\ethereum\host-contracts\KMSGeneration\contracts\KMSGeneration.sol:937:}
+
+
+
+
+=== 4. EPOCH LIFECYCLE ===
+
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:89:    // -----------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:90:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:91:    /// @custom:storage-location erc7201:fhevm.storage.ProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:92:    struct ProtocolConfigStorage {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:93:        /// @notice Monotonic allocation counter for KMS context IDs: the latest issued ID.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:94:        ///         Always `>= latestActiveKmsContextId`. Differs while a context is Pending/Created.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:95:        uint256 currentKmsContextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:96:        /// @notice KMS nodes per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:97:        mapping(uint256 contextId => KmsNode[]) kmsNodesForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:98:        /// @notice Tx sender lookup per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:99:        mapping(uint256 contextId => mapping(address txSender => bool isRegistered)) isKmsTxSenderForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:100:        /// @notice Signer lookup per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:101:        mapping(uint256 contextId => mapping(address signer => bool isRegistered)) isKmsSignerForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:102:        /// @notice KmsNode by tx sender per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:103:        mapping(uint256 contextId => mapping(address txSender => KmsNode node)) kmsNodeByTxSenderForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:104:        /// @notice Signer addresses per context, in insertion order.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:105:        mapping(uint256 contextId => address[]) kmsSignerAddressesForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:106:        /// @notice Public decryption threshold per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:107:        mapping(uint256 contextId => uint256) publicDecryptionThresholdForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:108:        /// @notice User decryption threshold per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:109:        mapping(uint256 contextId => uint256) userDecryptionThresholdForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:110:        /// @notice KmsGen threshold per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:111:        mapping(uint256 contextId => uint256) kmsGenThresholdForContext;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:112:        /// @notice MPC threshold per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:113:        /// @dev The SDK derives the MPC threshold from the MPC nodes it knows about instead of reading this value.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:114:        mapping(uint256 contextId => uint256) mpcThresholdForContext;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:115:        /// @notice Whether a context has been destroyed.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:116:        mapping(uint256 contextId => bool) destroyedContexts;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:117:        /// @notice The most recently activated KMS context ID, the one reads resolve against.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:118:        ///         Several contexts may remain in the `Active` state at once (prior contexts are not
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:119:        ///         demoted on rotation, so in-flight requests stay valid). This points at the newest.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:120:        ///         Updated only on activation, unlike the `currentKmsContextId` allocation counter.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:121:        uint256 latestActiveKmsContextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:122:        /// @notice Epoch ID counter.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:123:        uint256 epochCounter;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:124:        /// @notice The most recently activated epoch ID. Multiple epochs may remain `Active`. This
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:125:        ///         points at the newest, which new reads resolve against.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:126:        uint256 latestActiveEpochId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:127:        /// @notice Lifecycle state per context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:128:        mapping(uint256 contextId => ContextState) contextState;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:129:        /// @notice Lifecycle state per epoch.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:130:        mapping(uint256 epochId => EpochState) epochState;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:131:        /// @notice Context owning each epoch.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:132:        mapping(uint256 epochId => uint256 contextId) contextForEpoch;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:133:        /// @notice Context creation confirmations.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:134:        mapping(uint256 contextId => mapping(address txSender => bool confirmed)) contextCreationConfirmedByTxSender;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:135:        /// @notice Epoch activation confirmations per signer (one digest per signer per epoch).
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:136:        mapping(uint256 epochId => mapping(address signer => bool confirmed)) epochActivationConfirmedBySigner;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:137:        /// @notice Number of epoch activation confirmations grouped by digest
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:138:        mapping(uint256 epochId => mapping(bytes32 dataHash => uint256 confirmations)) epochActivationConfirmationCountForDigest;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:139:        /// @notice Required previous-context confirmation quorum, cached at pending-context creation time.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:140:        mapping(uint256 contextId => uint256 threshold) contextCreationPreviousTxSenderThreshold;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:141:        /// @notice New-context tx-sender confirmations for context creation.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:142:        mapping(uint256 contextId => uint256 confirmations) contextCreationNewTxSenderConfirmationCount;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:143:        /// @notice Previous-context tx-sender confirmations for context creation.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:144:        mapping(uint256 contextId => uint256 confirmations) contextCreationPreviousTxSenderConfirmationCount;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:145:        /// @notice Context anchor recorded when NewKmsContext was emitted.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:146:        mapping(uint256 contextId => KmsContextAnchor) contextAnchors;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:147:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:148:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:149:    /// @dev keccak256(abi.encode(uint256(keccak256("fhevm.storage.ProtocolConfig")) - 1)) & ~bytes32(uint256(0xff))
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:150:    bytes32 private constant PROTOCOL_CONFIG_STORAGE_LOCATION =
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:151:        0x80f3585af86806c5774303b06c1ee640aa83b6ef3e45df49bb26c8524500c200;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:152:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:153:    function _getProtocolConfigStorage() internal pure returns (ProtocolConfigStorage storage $) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:211:     * @notice Canonical mirror initializer: seeds a non-canonical host from Ethereum's active state.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:212:     * @dev Preserves both the canonical context ID and canonical epoch ID instead of allocating a
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:213:     *      fresh local epoch. This is the bootstrap path for read-replica ProtocolConfig deployments;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:214:     *      later canonical updates use `mirrorKmsContextAndEpoch` and `mirrorKmsEpoch`.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:215:     * @param canonicalContextId The active Ethereum KMS context ID to preserve.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:216:     * @param canonicalEpochId The active Ethereum epoch ID to preserve.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:217:     * @param canonicalKmsNodeParams The active Ethereum KMS node set, including MPC metadata.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:218:     * @param canonicalThresholds The active Ethereum thresholds.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:219:     */
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:220:    /// @custom:oz-upgrades-unsafe-allow missing-initializer-call
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:221:    /// @custom:oz-upgrades-validate-as-initializer
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:222:    function initializeFromCanonical(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:223:        uint256 canonicalContextId,
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:224:        uint256 canonicalEpochId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:225:        KmsNodeParams[] calldata canonicalKmsNodeParams,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:226:        KmsThresholds calldata canonicalThresholds
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:227:    ) public virtual onlyFromEmptyProxy reinitializer(REINITIALIZER_VERSION) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:228:        if (canonicalContextId < KMS_CONTEXT_COUNTER_BASE + 1) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:229:            revert InvalidKmsContext(canonicalContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:230:        }
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:231:        if (canonicalEpochId < EPOCH_COUNTER_BASE + 1) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:232:            revert InvalidKmsEpoch(canonicalEpochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:233:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:234:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:235:        _storeAndActivateKmsContextAndEpoch(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:236:            canonicalContextId,
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:237:            canonicalEpochId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:238:            canonicalKmsNodeParams,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:239:            canonicalThresholds
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:240:        );
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:241:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:242:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:243:    /**
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:244:     * @notice Re-initializes the contract from V1.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:245:     * @dev Define a `reinitializeVX` function once the contract needs to be upgraded.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:246:     * @param kmsNodeParams The existing context's KMS node set, used to recompute the anchor hash.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:247:     * @param softwareVersion The KMS software version expected for the context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:248:     * @param pcrValues Accepted enclave PCR values for the context.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:249:     */
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:250:    /// @custom:oz-upgrades-unsafe-allow missing-initializer-call
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:251:    /// @custom:oz-upgrades-validate-as-initializer
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:252:    function reinitializeV2(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:264:            publicDecryption: $.publicDecryptionThresholdForContext[contextId],
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:265:            userDecryption: $.userDecryptionThresholdForContext[contextId],
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:266:            kmsGen: $.kmsGenThresholdForContext[contextId],
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:267:            mpc: $.mpcThresholdForContext[contextId]
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:268:        });
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:269:        $.latestActiveKmsContextId = contextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:270:        $.contextState[contextId] = ContextState.Active;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:271:        uint256 epochId = ++$.epochCounter;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:272:        _activateEpoch(epochId, contextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:273:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:274:        // Backfill the anchor the pre-epoch version never recorded.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:275:        $.contextAnchors[contextId] = KmsContextAnchor({
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:276:            emissionBlockNumber: block.number,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:277:            contextInfoHash: keccak256(abi.encode(kmsNodeParams, thresholds, softwareVersion, pcrValues))
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:278:        });
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:279:        // Emit the genesis NewKmsContext the pre-epoch version never recorded. KMS-connectors will consider KMS_CONTEXT_COUNTER_BASE as 
+sentinel/zero value
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:280:        // and avoid triggering the context switch.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:281:        emit NewKmsContext(contextId, KMS_CONTEXT_COUNTER_BASE, kmsNodeParams, thresholds, softwareVersion, pcrValues);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:282:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:283:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:284:    // -----------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:285:    // State-changing functions
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:286:    // -----------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:287:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:289:    /// @dev Context-switch: governance opens a new signer set as Pending; its first epoch is created
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:290:    ///      once creation is confirmed (see confirmKmsContextCreation).
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:291:    /// @dev Reverts while another lifecycle operation is in flight. Settle the in-flight one first
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:292:    ///      by completing it (confirmKmsContextCreation then confirmEpochActivation) or by
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:293:    ///      destroying it (destroyKmsContext).
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:294:    function defineNewKmsContextAndEpoch(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:295:        KmsNodeParams[] calldata kmsNodeParams,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:296:        KmsThresholds calldata thresholds,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:297:        string calldata softwareVersion,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:298:        PcrValues[] calldata pcrValues
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:299:    ) external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:300:        _checkNoKmsLifecycleOperationInFlight();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:301:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:302:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:303:        // Store the new signer set as Pending. Its first epoch is created once the creation quorum
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:304:        // is reached, so the (context, epoch) pair announced to connectors is correct by construction.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:305:        uint256 previousContextId = $.latestActiveKmsContextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:306:        uint256 contextId = _storeNextKmsContext(kmsNodeParams, thresholds);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:307:        $.contextState[contextId] = ContextState.Pending;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:308:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:309:        // Cache the number of previous-committee confirmations confirmKmsContextCreation requires.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:310:        // The previous committee has `n` nodes, of which at most `t` (its MPC threshold) are assumed
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:311:        // faulty — crashed, offline, or malicious. The quorum must be:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:312:        //   - more than `t`, so faulty nodes can never approve a switch on their own;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:313:        //   - at most `n - t`, because if `t` nodes stay silent only `n - t` confirmations ever
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:314:        //     arrive — anything higher lets a dead node block the switch forever.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:315:        // `n - t` satisfies `n - t >= t + 1` under the `n = 3t + 1` topology the KMS core
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:316:        // requires; the contract itself does not enforce the topology.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:317:        // Floored at 1 so the degenerate `t = n` config cannot make the quorum zero.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:318:        uint256 previousQuorum = $.kmsNodesForContext[previousContextId].length -
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:319:            $.mpcThresholdForContext[previousContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:320:        $.contextCreationPreviousTxSenderThreshold[contextId] = previousQuorum > 0 ? previousQuorum : 1;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:329:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:330:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:331:    /// @dev Same-set resharing: governance opens a new Pending epoch under the active context, no signer change.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:332:    /// @dev Reverts while another lifecycle operation is in flight. Settle the in-flight one first
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:333:    ///      by completing it (confirmEpochActivation).
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:334:    function defineNewEpochForCurrentKmsContext() external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:335:        _checkNoKmsLifecycleOperationInFlight();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:336:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:337:        uint256 latestActiveKmsContextId = $.latestActiveKmsContextId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:338:        uint256 epochId = _createPendingEpoch(latestActiveKmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:339:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:340:        // NewKmsEpoch: `previousContextId` equals `kmsContextId` because same-set resharing keeps the
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:341:        // context. `materialBlockNumber` is the last block before this request, where connectors read
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:342:        // the previous key/CRS material.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:343:        emit NewKmsEpoch(
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:344:            latestActiveKmsContextId,
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:345:            epochId,
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:346:            latestActiveKmsContextId,
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:347:            $.latestActiveEpochId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:348:            block.number - 1
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:349:        );
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:350:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:351:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:352:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:353:    /// @dev Context-switch: previous+new committee tx senders confirm on split-threshold quorum.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:354:    function confirmKmsContextCreation(uint256 kmsContextId) external virtual {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:355:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:356:        if ($.contextState[kmsContextId] != ContextState.Pending) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:357:            revert KmsContextNotPending(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:358:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:359:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:360:        // Caller must belong to the outgoing or incoming committee and confirm only once.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:361:        uint256 previousContextId = $.latestActiveKmsContextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:362:        bool isPreviousTxSender = $.isKmsTxSenderForContext[previousContextId][msg.sender];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:363:        bool isNewTxSender = $.isKmsTxSenderForContext[kmsContextId][msg.sender];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:364:        if (!isPreviousTxSender && !isNewTxSender) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:365:            revert KmsContextCreationUnauthorized(msg.sender, kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:366:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:367:        if ($.contextCreationConfirmedByTxSender[kmsContextId][msg.sender]) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:368:            revert KmsContextCreationAlreadyConfirmed(msg.sender, kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:369:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:370:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:371:        // Record the confirmation and counts separately for the split quorum.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:372:        $.contextCreationConfirmedByTxSender[kmsContextId][msg.sender] = true;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:373:        if (isPreviousTxSender) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:374:            ++$.contextCreationPreviousTxSenderConfirmationCount[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:375:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:376:        if (isNewTxSender) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:381:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:382:        // All new nodes + (n - t) previous nodes confirm to tell Connectors the epoch transition may start.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:383:        if (_hasContextCreationQuorum(kmsContextId)) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:384:            $.contextState[kmsContextId] = ContextState.Created;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:385:            // Create the confirmed context's first epoch here, pairing it with the context by construction.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:386:            uint256 epochId = _createPendingEpoch(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:387:            // Connectors must read previous key/CRS material from the last block before this epoch request.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:388:            emit NewKmsEpoch(kmsContextId, epochId, previousContextId, $.latestActiveEpochId, block.number - 1);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:389:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:390:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:391:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:392:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:393:    /// @dev Final step of both flows Context-switch and Same-set resharing:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:394:    ///      new-context signers attest reshared keys/CRS with full quorum activates the epoch.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:395:    function confirmEpochActivation(
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:396:        uint256 epochId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:397:        EpochKeyResult[] calldata keys,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:398:        EpochCrsResult[] calldata crsList
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:399:    ) external virtual {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:400:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:401:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:402:        // Validate epoch activation: Verify EIP-712 keygen/CRS attestations and derive the consensus hash all signers must agree on.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:403:        if ($.epochState[epochId] != EpochState.Pending) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:404:            revert InvalidKmsEpoch(epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:405:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:406:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:407:        uint256 contextId = $.contextForEpoch[epochId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:408:        if (!$.isKmsTxSenderForContext[contextId][msg.sender]) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:409:            revert EpochActivationUnauthorized(msg.sender, epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:410:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:411:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:412:        if ($.contextState[contextId] == ContextState.Pending) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:413:            revert KmsContextNotCreated(contextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:414:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:415:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:416:        if (!_isLiveKmsContext(contextId)) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:417:            revert InvalidKmsContext(contextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:418:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:419:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:420:        // Activation requires one key and one CRS attestation from the signer. An empty array skips its loop
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:421:        // below, so the vote would be recorded without checking that attestation.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:422:        if (keys.length == 0 || crsList.length == 0) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:423:            revert EmptyEpochActivationAttestation(epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:424:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:425:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:426:        address signer = $.kmsNodeByTxSenderForContext[contextId][msg.sender].signerAddress;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:427:        bytes32 dataHash;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:428:        {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:429:            bytes memory extraData = abi.encodePacked(EXTRA_DATA_V2, contextId, epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:430:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:431:            bytes32[] memory keyHashes = new bytes32[](keys.length);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:432:            for (uint256 i = 0; i < keys.length; i++) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:433:                bytes32 keyDigestsHash = _hashKeyDigests(keys[i].keyDigests);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:434:                bytes32 digest = _hashKeygenVerification(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:435:                    keys[i].prepKeygenId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:436:                    keys[i].keyId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:437:                    keyDigestsHash,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:438:                    extraData
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:439:                );
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:440:                _requireExpectedSigner(signer, digest, keys[i].signature);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:441:                keyHashes[i] = keccak256(abi.encode(keys[i].prepKeygenId, keys[i].keyId, keyDigestsHash));
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:442:            }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:443:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:444:            bytes32[] memory crsHashes = new bytes32[](crsList.length);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:458:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:459:        // Confirm epoch activation: add this signer's vote under that hash, activate the epoch once all signers agree.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:460:        // Record one confirmation per signer, counted by data hash so quorum requires all signers on the same result.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:461:        // Unanimity is required by design: a single divergent dataHash splits the vote so no hash reaches quorum.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:462:        // Confirmations are one-shot per signer, so a divergent vote can never converge — the epoch stays
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:463:        // Pending until governance settles it with destroyKmsEpoch() and re-triggers the rotation.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:464:        if ($.epochActivationConfirmedBySigner[epochId][signer]) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:465:            revert EpochActivationAlreadyConfirmed(signer, epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:466:        }
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:467:        $.epochActivationConfirmedBySigner[epochId][signer] = true;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:468:        uint256 digestCount = ++$.epochActivationConfirmationCountForDigest[epochId][dataHash];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:469:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:470:        emit EpochActivationConfirmation(epochId, signer, dataHash);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:471:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:472:        // All signers agreed, promote context and epoch to Active.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:473:        if (digestCount == $.kmsSignerAddressesForContext[contextId].length) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:474:            $.contextState[contextId] = ContextState.Active;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:475:            $.latestActiveKmsContextId = contextId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:476:            _activateEpoch(epochId, contextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:477:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:478:            KmsNode[] storage nodes = $.kmsNodesForContext[contextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:479:            string[] memory urls = new string[](nodes.length);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:480:            for (uint256 i = 0; i < nodes.length; i++) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:481:                urls[i] = nodes[i].storageUrl;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:482:            }
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:483:            emit ActivateEpoch(contextId, epochId, keys, crsList, urls);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:484:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:485:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:486:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:487:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:488:    function destroyKmsContext(uint256 kmsContextId) external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:489:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:490:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:491:        if (kmsContextId == $.latestActiveKmsContextId) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:492:            revert LatestActiveKmsContextCannotBeDestroyed(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:493:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:494:        if (!_isLiveKmsContext(kmsContextId)) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:495:            revert InvalidKmsContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:496:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:497:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:498:        // Mark the context destroyed, clear its epoch (if any), and wipe context-creation bookkeeping.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:499:        $.destroyedContexts[kmsContextId] = true;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:500:        $.contextState[kmsContextId] = ContextState.None;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:501:        // A confirmed switch created this context's epoch as the latest-issued one: clear it whether
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:502:        // it is still Pending or already Active, so no live epoch is left pointing at a destroyed
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:503:        // context. A switch destroyed before its creation quorum has no epoch yet, so there is
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:504:        // nothing to clear and the ownership check below is false.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:505:        uint256 latestEpochId = $.epochCounter;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:506:        if ($.contextForEpoch[latestEpochId] == kmsContextId) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:507:            _clearEpoch(latestEpochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:508:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:509:        delete $.contextCreationPreviousTxSenderThreshold[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:510:        delete $.contextCreationNewTxSenderConfirmationCount[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:511:        delete $.contextCreationPreviousTxSenderConfirmationCount[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:512:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:513:        emit KmsContextDestroyed(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:514:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:515:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:516:    /// @inheritdoc IProtocolConfig
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:517:    function destroyKmsEpoch(uint256 epochId) external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:518:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:519:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:520:        if (epochId == $.latestActiveEpochId) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:521:            revert LatestActiveKmsEpochCannotBeDestroyed(epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:522:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:523:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:524:        // Destroyable cases, everything else reverts:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:525:        // - Active: retire a superseded epoch so its old shares stop being served.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:526:        // - Pending under an Active context: abort a stuck same-set rotation. Activation
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:527:        //   confirmations are one-shot per signer, so a divergent vote can never reach unanimity
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:528:        //   and the epoch would otherwise stay Pending forever — with its context still current,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:529:        //   neither destroyKmsContext() (reverts for the latest-active context) nor completion
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:530:        //   could ever settle it. The pending epoch of an in-flight context switch (context
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:531:        //   Pending/Created) is settled by destroyKmsContext() instead, which clears its paired
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:532:        //   epoch itself.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:533:        EpochState state = $.epochState[epochId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:534:        bool isEpochActive = state == EpochState.Active;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:535:        bool isEpochPendingUnderActiveContext = state == EpochState.Pending &&
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:536:            $.contextState[$.contextForEpoch[epochId]] == ContextState.Active;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:537:        if (!isEpochActive && !isEpochPendingUnderActiveContext) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:538:            revert InvalidKmsEpoch(epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:539:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:540:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:541:        _clearEpoch(epochId);
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:542:        emit KmsEpochDestroyed(epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:543:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:544:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:545:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:546:    function proposeCoprocessorUpgrade(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:547:        uint256 proposalId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:548:        string calldata softwareVersion,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:549:        ChainUpgradeWindow[] calldata chainUpgradeWindows,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:550:        uint64 gwStartBlock
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:551:    ) external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:552:        if (proposalId == 0) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:553:            revert InvalidProposalId();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:554:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:555:        if (bytes(softwareVersion).length == 0) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:556:            revert EmptySoftwareVersion();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:557:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:631:    // -----------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:632:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:633:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:634:    /// @dev Mirror path for non-canonical hosts: imports the canonical context as already active
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:635:    ///      without replaying context-creation confirmations.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:636:    function mirrorKmsContextAndEpoch(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:637:        uint256 contextId,
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:638:        uint256 epochId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:639:        KmsNodeParams[] calldata kmsNodeParams,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:640:        KmsThresholds calldata thresholds,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:641:        string calldata softwareVersion,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:642:        PcrValues[] calldata pcrValues
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:643:    ) external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:644:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:645:        uint256 latestActiveKmsContextId = $.latestActiveKmsContextId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:646:        if (contextId <= latestActiveKmsContextId) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:647:            revert NonIncreasingKmsContextId(contextId, latestActiveKmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:648:        }
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:649:        uint256 currentEpochId = $.epochCounter;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:650:        if (epochId <= currentEpochId) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:651:            revert NonIncreasingEpochId(epochId, currentEpochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:652:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:653:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:654:        _storeAndActivateKmsContextAndEpoch(contextId, epochId, kmsNodeParams, thresholds);
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:655:        emit MirrorKmsContextAndEpoch(contextId, epochId, kmsNodeParams, thresholds, softwareVersion, pcrValues);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:656:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:657:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:658:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:659:    /// @dev Mirror path for non-canonical hosts: advances the active epoch for the already
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:660:    ///      mirrored active context without replaying epoch-activation confirmations.
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:661:    function mirrorKmsEpoch(uint256 contextId, uint256 epochId) external virtual onlyACLOwner {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:662:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:663:        if (contextId != $.latestActiveKmsContextId || !_isLiveKmsContext(contextId)) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:664:            revert InvalidKmsContext(contextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:665:        }
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:666:        uint256 currentEpochId = $.epochCounter;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:667:        if (epochId <= currentEpochId) {
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:668:            revert NonIncreasingEpochId(epochId, currentEpochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:669:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:670:
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:671:        $.epochCounter = epochId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:672:        _activateEpoch(epochId, contextId);
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:673:        emit MirrorKmsEpoch(contextId, epochId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:674:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:675:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:676:    // -----------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:677:    // View functions
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:678:    // -----------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:679:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:680:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:681:    function getCurrentKmsContextId() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:682:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:683:        return $.latestActiveKmsContextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:684:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:685:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:686:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:687:    function getCurrentKmsContextIdCounter() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:688:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:689:        return $.currentKmsContextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:690:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:691:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:692:    /// @inheritdoc IProtocolConfig
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:693:    function getCurrentKmsContextAndEpoch() external view virtual returns (uint256 contextId, uint256 epochId) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:694:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:695:        contextId = $.latestActiveKmsContextId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:696:        epochId = $.latestActiveEpochId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:697:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:698:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:699:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:700:    function getKmsContextAnchor(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:701:        uint256 contextId
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:702:    ) external view virtual returns (uint256 emissionBlockNumber, bytes32 contextInfoHash) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:703:        if (!_kmsContextExists(contextId)) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:704:            revert InvalidKmsContext(contextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:705:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:706:        KmsContextAnchor memory anchor = _getProtocolConfigStorage().contextAnchors[contextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:707:        return (anchor.emissionBlockNumber, anchor.contextInfoHash);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:708:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:709:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:710:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:711:    function isValidKmsContext(uint256 kmsContextId) external view virtual returns (bool) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:721:    function getContextCreationPreviousTxSenderThreshold(uint256 kmsContextId) external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:722:        return _getProtocolConfigStorage().contextCreationPreviousTxSenderThreshold[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:723:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:724:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:725:    /// @inheritdoc IProtocolConfig
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:726:    function isValidEpochForContext(uint256 kmsContextId, uint256 epochId) external view virtual returns (bool) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:727:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:728:        return
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:729:            $.epochState[epochId] == EpochState.Active &&
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:730:            $.contextForEpoch[epochId] == kmsContextId &&
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:731:            _isValidKmsContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:732:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:733:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:734:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:735:    function getKmsSigners() external view virtual returns (address[] memory) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:736:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:737:        return $.kmsSignerAddressesForContext[$.latestActiveKmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:738:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:739:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:740:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:741:    function getKmsSignersForContext(uint256 kmsContextId) external view virtual returns (address[] memory) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:742:        _requireValidContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:743:        return _getProtocolConfigStorage().kmsSignerAddressesForContext[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:744:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:745:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:746:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:747:    function isKmsSigner(address signer) external view virtual returns (bool) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:748:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:749:        return $.isKmsSignerForContext[$.latestActiveKmsContextId][signer];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:750:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:751:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:752:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:753:    function isKmsSignerForContext(uint256 kmsContextId, address signer) external view virtual returns (bool) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:754:        _requireValidContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:755:        return _getProtocolConfigStorage().isKmsSignerForContext[kmsContextId][signer];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:756:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:757:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:758:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:759:    function getKmsNodesForContext(uint256 kmsContextId) external view virtual returns (KmsNode[] memory) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:760:        _requireValidContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:761:        return _getProtocolConfigStorage().kmsNodesForContext[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:762:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:763:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:764:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:774:    function getKmsNodeForContext(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:775:        uint256 kmsContextId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:776:        address txSender
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:777:    ) external view virtual returns (KmsNode memory) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:778:        // Existence-based, not liveness: a context's nodes stay readable for its whole lifecycle —
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:779:        // Pending/Created during resharing, and even once it is destroyed — so key/CRS material
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:780:        // generated under it can still resolve its storage nodes. Only a never-created context reverts.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:781:        if (!_kmsContextExists(kmsContextId)) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:782:            revert InvalidKmsContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:783:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:784:        return _getProtocolConfigStorage().kmsNodeByTxSenderForContext[kmsContextId][txSender];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:785:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:786:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:787:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:788:    function getPublicDecryptionThreshold() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:789:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:790:        return $.publicDecryptionThresholdForContext[$.latestActiveKmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:791:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:792:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:793:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:794:    function getPublicDecryptionThresholdForContext(uint256 kmsContextId) external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:795:        _requireValidContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:796:        return _getProtocolConfigStorage().publicDecryptionThresholdForContext[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:797:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:798:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:799:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:800:    function getUserDecryptionThreshold() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:801:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:802:        return $.userDecryptionThresholdForContext[$.latestActiveKmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:803:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:804:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:805:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:806:    function getUserDecryptionThresholdForContext(uint256 kmsContextId) external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:807:        _requireValidContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:808:        return _getProtocolConfigStorage().userDecryptionThresholdForContext[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:809:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:810:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:811:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:812:    function getKmsGenThreshold() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:813:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:814:        return $.kmsGenThresholdForContext[$.latestActiveKmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:815:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:816:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:817:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:818:    function getKmsGenThresholdForContext(uint256 kmsContextId) external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:819:        if (!_isLiveKmsContext(kmsContextId)) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:820:            revert InvalidKmsContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:821:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:822:        return _getProtocolConfigStorage().kmsGenThresholdForContext[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:823:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:824:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:825:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:826:    function getMpcThreshold() external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:827:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:828:        return $.mpcThresholdForContext[$.latestActiveKmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:829:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:830:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:831:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:832:    function getMpcThresholdForContext(uint256 kmsContextId) external view virtual returns (uint256) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:833:        _requireValidContext(kmsContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:834:        return _getProtocolConfigStorage().mpcThresholdForContext[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:835:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:836:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:837:    /// @inheritdoc IProtocolConfig
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:838:    function getVersion() external pure virtual returns (string memory) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:839:        return
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:840:            string(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:841:                abi.encodePacked(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:842:                    CONTRACT_NAME,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:843:                    " v",
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:854:    // Internal
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:855:    // -----------------------------------------------------------------------------------------
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:856:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:857:    /**
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:858:     * @dev Stores a KMS context under the caller-provided `contextId`, validates nodes and
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:859:     *      thresholds, and activates it under `epochId`. Use this on the bootstrap/mirror paths
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:860:     *      where the context ID is externally determined; for fresh canonical allocation use
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:861:     *      `_storeNextKmsContext`. Returns the context ID. Callers are responsible for emitting
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:862:     *      context lifecycle events and recording the matching `KmsContextAnchor` when appropriate.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:863:     */
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:864:    function _storeAndActivateKmsContextAndEpoch(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:865:        uint256 contextId,
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:866:        uint256 epochId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:867:        KmsNodeParams[] memory kmsNodeParams,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:868:        KmsThresholds calldata thresholds
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:869:    ) internal virtual returns (uint256 newContextId) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:870:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:871:        newContextId = _storeKmsContext(contextId, kmsNodeParams, thresholds);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:872:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:873:        // Set the context to Active and update the active context and epoch IDs.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:874:        $.contextState[newContextId] = ContextState.Active;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:875:        $.latestActiveKmsContextId = newContextId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:876:        $.epochCounter = epochId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:877:        _activateEpoch(epochId, newContextId);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:878:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:879:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:880:    /// @dev Allocates the next sequential KMS context ID and stores the context under it.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:881:    function _storeNextKmsContext(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:882:        KmsNodeParams[] memory kmsNodeParams,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:883:        KmsThresholds calldata thresholds
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:884:    ) internal virtual returns (uint256 newContextId) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:885:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:886:        newContextId = _storeKmsContext($.currentKmsContextId + 1, kmsNodeParams, thresholds);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:887:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:888:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:889:    function _storeKmsContext(
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:890:        uint256 contextId,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:891:        KmsNodeParams[] memory kmsNodeParams,
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:892:        KmsThresholds calldata thresholds
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:962:        if (value > MAX_KMS_SIGNERS) revert ThresholdExceedsProofFormatLimit(name, value, MAX_KMS_SIGNERS);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:963:        if (value > nodeCount) revert InvalidHighThreshold(name, value, nodeCount);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:964:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:965:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:966:    /**
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:967:     * @dev Returns true if the context exists and has not been destroyed. The stored-node
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:968:     * check also keeps skipped canonical IDs invalid when `initializeFromCanonical` preserves
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:969:     * a context ID above `BASE + 1`.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:970:     */
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:971:    function _isLiveKmsContext(uint256 kmsContextId) internal view virtual returns (bool) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:972:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:973:        return _kmsContextExists(kmsContextId) && !$.destroyedContexts[kmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:974:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:975:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:976:    /**
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:977:     * @dev Returns true if the context was ever stored, even if it has since been destroyed.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:978:     * Used for historical reads (e.g. context anchors) that must remain accessible post-destruction.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:979:     */
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:980:    function _kmsContextExists(uint256 kmsContextId) internal view virtual returns (bool) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:981:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:982:        return
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:983:            kmsContextId >= KMS_CONTEXT_COUNTER_BASE + 1 &&
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:984:            kmsContextId <= $.currentKmsContextId &&
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:985:            $.kmsNodesForContext[kmsContextId].length != 0;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:986:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:987:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:988:    /**
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:989:     * @dev Returns true if the context exists and is currently in the `Active` lifecycle state.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:990:     */
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:991:    function _isValidKmsContext(uint256 kmsContextId) internal view virtual returns (bool) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:992:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1075:        return keccak256(abi.encodePacked("\x19\x01", domainSeparator, structHash));
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1076:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1077:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1078:    /**
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1079:     * @dev Reverts when a context switch or epoch rotation is still settling. In flight means the
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1080:     *      latest-issued context is Pending/Created or the latest-issued epoch is Pending. Destroyed
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1081:     *      entries are None and do not count, so the destroy paths reopen the gate.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1082:     */
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1083:    function _checkNoKmsLifecycleOperationInFlight() internal view virtual {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1084:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1085:        ContextState latestContextState = $.contextState[$.currentKmsContextId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1086:        bool contextInFlight = latestContextState == ContextState.Pending || latestContextState == ContextState.Created;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1087:        bool epochPending = $.epochState[$.epochCounter] == EpochState.Pending;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1088:        if (contextInFlight || epochPending) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1089:            revert KmsLifecycleOperationInFlight($.currentKmsContextId, $.epochCounter);
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1090:        }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1091:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1092:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1093:    /**
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1094:     * @dev Creates the next epoch in Pending state under `contextId` and returns its ID.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1095:     *      Callers own any `NewKmsEpoch` event emission.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1096:     */
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1097:    function _createPendingEpoch(uint256 contextId) internal virtual returns (uint256 epochId) {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1098:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1099:        epochId = ++$.epochCounter;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1100:        $.epochState[epochId] = EpochState.Pending;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1101:        $.contextForEpoch[epochId] = contextId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1102:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1103:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1104:    /**
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1105:     * @dev Promotes `epochId` to Active under `contextId` and makes it the active epoch.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1106:     *      Callers own the matching context-state writes and any event emission.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1107:     */
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1108:    function _activateEpoch(uint256 epochId, uint256 contextId) internal virtual {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1109:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1110:        $.epochState[epochId] = EpochState.Active;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1111:        $.contextForEpoch[epochId] = contextId;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1112:        $.latestActiveEpochId = epochId;
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1113:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1114:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1115:    /**
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1116:     * @dev Clears `epochId` back to None and drops its context link. Callers own the preconditions
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1117:     *      and any event emission.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1118:     */
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1119:    function _clearEpoch(uint256 epochId) internal virtual {
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1120:        ProtocolConfigStorage storage $ = _getProtocolConfigStorage();
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1121:        $.epochState[epochId] = EpochState.None;
+> contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1122:        delete $.contextForEpoch[epochId];
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1123:    }
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1124:
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1125:    /**
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1126:     * @dev Authorization for UUPS upgrades.
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1127:     */
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1128:    // solhint-disable-next-line no-empty-blocks
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1129:    function _authorizeUpgrade(address _newImplementation) internal virtual override onlyACLOwner {}
+  contracts\mainnet\ethereum\host-contracts\ProtocolConfig\contracts\ProtocolConfig.sol:1130:}
+
+
+
+
+=== 5. LOCAL FOUNDRY TEST ENVIRONMENT ===
+Foundry config count: 0
+Solidity test file count: 0
+No foundry.toml found; no Foundry test command run.
+
+=== 6. RELATED LOCAL REPOSITORIES ===
+C:\Users\sdr\audit\zama-epoch-poc\zama-kms-reference : False
+C:\Users\sdr\audit\zama-epoch-poc\zama-security-audits : False
+
+=== 7. REVIEW LIMITATIONS ===
+This collection does not prove cryptographic key unavailability, downstream impact, novelty, or bounty eligibility.
+Report: C:\Users\sdr\audit\zama-epoch-poc\FINAL_PAYABILITY_NOVELTY_CHECK.txt
